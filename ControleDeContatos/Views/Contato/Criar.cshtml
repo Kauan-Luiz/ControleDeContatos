@@ -1,0 +1,25 @@
+﻿@model ContatoModel
+
+@{
+    ViewData["Title"] = "Criar";
+}
+
+<div class="form-container">
+    <h2>Cadastro de Contato</h2>
+    <form method="post" asp-controller="Contato" asp-action="Criar">
+        <div class="form-group">
+            <label asp-for="Nome"></label>
+            <input type="text" asp-for="Nome" class="form-control" placeholder="Digite seu nome" required />
+        </div>
+        <div class="form-group">
+            <label asp-for="Email"></label>
+            <input type="email" asp-for="Email" class="form-control" placeholder="Digite seu e-mail" required />
+        </div>
+        <div class="form-group">
+            <label asp-for="Celular"></label>
+            <input type="tel" asp-for="Celular" class="form-control" placeholder="(xx) xxxxx-xxxx" required />
+        </div>
+        <button type="submit" class="submit-btn">Salvar Contato</button>
+        <a class="btn btn-secondary" asp-controller="Contato" asp-action="Index">Voltar</a>
+    </form>
+</div>

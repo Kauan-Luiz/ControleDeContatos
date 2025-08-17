@@ -1,0 +1,49 @@
+﻿@model List<ContatoModel>
+
+@{
+    ViewData ["Title"] = "Contatos";
+}
+
+
+
+<div class="d-flex justify-content-between align-items-center">
+    <h1 class="display-4">Lista de Contatos</h1>
+    <div>
+        <a class="add-btn" asp-controller="Contato" asp-action="Criar">
+            <i class="bi bi-plus-circle-fill">Adicionar Contato</i>
+        </a>
+     </div>
+</div>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Celular</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model != null & Model.Any())
+        {
+            foreach (ContatoModel contato in Model)
+            {
+                <tr>
+                    <td>@contato.Id</td>
+                    <td>@contato.Nome</td>
+                    <td>@contato.Email</td>
+                    <td>@contato.Celular</td>
+                    <td>
+                        <div>
+                            <a class="btn btn-sm btn-primary" asp-route-id="@contato.Id"  asp-controller="Contato" asp-action="Editar">Editar</a>
+                            <a class="btn btn-sm btn-danger" asp-route-id="@contato.Id" asp-controller="Contato" asp-action="ApagarConfirmacao">Excluir</a>
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        }
+    </tbody>
+</table>
